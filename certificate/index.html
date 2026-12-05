@@ -1,55 +1,104 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Certificate of Completion | Verification</title>
-  <meta name="description" content="Certificate verification details.">
+  <title>Certificate of Completion</title>
+  <meta name="description" content="Certificate of Completion verification.">
   <link rel="stylesheet" href="/styles.css">
 </head>
+
 <body>
+
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Certificate verification home">
-      <span class="brand-mark">✓</span><span>Certificate Verification</span>
+    <a class="brand" href="/" aria-label="Certificate Verification">
+      <span class="brand-mark">✓</span>
+      <span>Certificate Verification</span>
     </a>
   </header>
+
   <main class="container">
+
     <div id="not-found" class="notice" hidden>
       <h1>Certificate not found</h1>
       <p>We couldn't find a certificate matching this URL.</p>
       <a href="/">Back to certificate lookup</a>
     </div>
+
     <section id="certificate-content" hidden>
-      <div class="status"><span class="status-dot"></span> Certificate record found</div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Certificate record found
+      </div>
+
       <h1>Certificate of Completion</h1>
-      <p class="subtitle">The details below correspond to this certificate record.</p>
+
+      <p class="subtitle">
+        This certificate confirms successful completion of the course.
+      </p>
 
       <div class="certificate-frame">
-        <img id="certificate-image" src="/assets/qc101-certificate.png" alt="Certificate of completion for QC101 Quantum Computing and Intro to Quantum Machine Learning">
+        <img
+          src="/assets/qc101-certificate.png"
+          alt="Certificate of Completion"
+        >
       </div>
 
       <section class="details-card">
+
         <h2>Certificate details</h2>
+
         <dl class="details">
-          <div><dt>Certificate recipient</dt><dd id="recipient"></dd></div>
-          <div><dt>Course</dt><dd id="course"></dd></div>
-          <div><dt>Instructor</dt><dd id="instructor"></dd></div>
-          <div><dt>Completion date</dt><dd id="date"></dd></div>
-          <div><dt>Course length</dt><dd id="length"></dd></div>
-          <div><dt>Certificate number</dt><dd id="number" class="mono"></dd></div>
-          <div><dt>Reference number</dt><dd id="reference" class="mono"></dd></div>
+
+          <div>
+            <dt>Certificate recipient</dt>
+            <dd id="recipient"></dd>
+          </div>
+
+          <div>
+            <dt>Course</dt>
+            <dd id="course"></dd>
+          </div>
+
+          <div>
+            <dt>Instructor</dt>
+            <dd id="instructor"></dd>
+          </div>
+
+          <div>
+            <dt>Completion date</dt>
+            <dd id="date"></dd>
+          </div>
+
+          <div>
+            <dt>Course length</dt>
+            <dd id="length"></dd>
+          </div>
+
+          <div>
+            <dt>Certificate number</dt>
+            <dd id="number" class="mono"></dd>
+          </div>
+
+          <div>
+            <dt>Reference number</dt>
+            <dd id="reference" class="mono"></dd>
+          </div>
+
         </dl>
-        <div class="actions">
-          <a class="button primary" href="https://ude.my/UC-9cf4b053-45fc-4bc5-acad-c3ff4f26b149" target="_blank" rel="noopener">Verify on Udemy</a>
-          <a class="button secondary" href="/assets/qc101-certificate.pdf" target="_blank" rel="noopener">View PDF</a>
-          <a class="button secondary" href="/assets/qc101-certificate.pdf" download>Download certificate</a>
-        </div>
+
       </section>
-      <p class="disclaimer">This page displays certificate details and the certificate file supplied for this record. It is not an independent confirmation from Udemy.</p>
+
     </section>
+
     <footer>Certificate Verification</footer>
+
   </main>
+
   <script src="/certificates.js"></script>
+
 </body>
 </html>
