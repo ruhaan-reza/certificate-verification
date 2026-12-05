@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/certificate/:id",
+      "destination": "/certificate/index.html"
+    }
+  ]
+}
