@@ -26,6 +26,7 @@ document.getElementById("certificate-content").hidden = !matches;
 document.getElementById("not-found").hidden = matches;
 
 if (matches) {
+  document.getElementById("certificate-image").src = certificate.image;
   document.title = `Certificate for ${certificate.recipient} | Verification`;
 
   const fields = {
