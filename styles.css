@@ -34,9 +34,26 @@ body.cert-page {
 
 .udemy-logo {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
   text-decoration: none;
+  color: #2d2f31;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+  line-height: 1;
+}
+
+.udemy-u-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.udemy-caret {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .topbar-actions {
