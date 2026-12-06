@@ -1,4 +1,3 @@
-
 const certificates = {
   "uc-9cf4b053-45fc-4bc5-acad": {
     id: "UC-9cf4b053-45fc-4bc5-acad-c3ff4f26b149",
@@ -56,12 +55,27 @@ const certificates = {
   }
 };
 
+function formatNumericDate(dateStr) {
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  const month = String(parsed.getMonth() + 1).padStart(2, "0");
+  const day = String(parsed.getDate()).padStart(2, "0");
+  const year = parsed.getFullYear();
+  return `${month}/${day}/${year}`;
+}
+
+function getInitials(fullName) {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 const requestedId = decodeURIComponent(
   window.location.pathname.split("/").filter(Boolean).pop() || ""
 ).toLowerCase();
 
 const certificate = certificates[requestedId];
-
 const matches = Boolean(certificate);
 
 document.getElementById("certificate-content").hidden = !matches;
@@ -69,22 +83,19 @@ document.getElementById("not-found").hidden = matches;
 
 if (matches) {
   document.getElementById("certificate-image").src = certificate.image;
-  document.title = `Certificate for ${certificate.recipient} | Verification`;
+  document.title = `Certificate of Completion | Udemy`;
 
- 
   const fields = {
-    recipient: certificate.recipient,
-    course: certificate.course,
-    instructor: certificate.instructor,
-    date: certificate.date,
-    length: certificate.length,
-    number: certificate.id,
-    reference: certificate.reference
+    "verify-recipient": certificate.recipient,
+    "verify-course": certificate.course,
+    "verify-date": formatNumericDate(certificate.date),
+    "verify-instructor": certificate.instructor,
+    "recipient-name": certificate.recipient,
+    "recipient-initials": getInitials(certificate.recipient)
   };
 
   for (const [field, value] of Object.entries(fields)) {
     const element = document.getElementById(field);
-
     if (element) {
       element.textContent = value;
     }
